@@ -1,0 +1,32 @@
+appId: com.lancevia.tracker
+productName: LanceVia Tracker
+npmRebuild: false
+directories:
+  output: dist
+files:
+  - out/**
+asarUnpack:
+  - "**/node_modules/uiohook-napi/**"
+  - "**/node_modules/get-windows/**"
+linux:
+  target: deb
+  icon: resources/icon.png
+  category: Utility
+  syncDesktopName: true
+  artifactName: lancevia-tracker-linux.${ext}
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - libsecret-1-0
+    - x11-utils
+win:
+  target: nsis
+  icon: resources/icon.png
+  artifactName: lancevia-tracker-windows.${ext}
